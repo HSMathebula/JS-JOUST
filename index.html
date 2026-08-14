@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07070e">
+<title>JOUST</title>
+<link rel="stylesheet" href="public/css/shared.css">
+<link rel="stylesheet" href="public/css/landing.css">
+</head>
+<body>
+  <main class="landing">
+    <p class="eyebrow">Party game</p>
+    <h1 class="logo">JOUST</h1>
+    <p class="tag">Hold still when the beat slows, move when it races. Last phone standing wins.</p>
+
+    <div class="roles">
+      <a class="role role--host" href="public/host.html">
+        <svg class="role__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="2.5" y="4.5" width="19" height="13" rx="2"/>
+          <path d="M8 20.5h8M12 17.5v3"/>
+        </svg>
+        <span class="role__label">Host</span>
+        <span class="role__hint">TV or laptop — create the room and run the music</span>
+      </a>
+      <a class="role role--play" href="public/player.html">
+        <svg class="role__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="7" y="2.5" width="10" height="19" rx="2"/>
+          <path d="M11 17.5h2"/>
+        </svg>
+        <span class="role__label">Play</span>
+        <span class="role__hint">Phone — join with the room code and use motion (or tap)</span>
+      </a>
+    </div>
+
+    <section class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Host</strong> opens Host on the big screen, shares the 4-letter code, and keeps that tab open.</li>
+        <li>Everyone joins on phones from <strong>Play</strong> — any Wi‑Fi or mobile data.</li>
+        <li>First to the target score wins the match.</li>
+        <li>On iOS, use HTTPS (see README) for motion — or use Tap to move.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

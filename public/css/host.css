@@ -1,0 +1,333 @@
+body {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 0;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -8%, #1a2438 0%, transparent 58%),
+    radial-gradient(circle at 50% 0%, #16161f, var(--bg) 72%);
+}
+
+.host-top {
+  position: relative;
+  padding: 28px 24px 8px;
+  text-align: center;
+}
+
+.host-top .logo {
+  font-size: clamp(1.8rem, 4.2vw, 3.4rem);
+}
+
+.home-link.host-home {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.room-code {
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-weight: 900;
+  font-family: var(--mono);
+  background: var(--bg-card);
+  border: 2px solid var(--accent);
+  border-radius: 16px;
+  padding: 10px 28px;
+  letter-spacing: 0.32em;
+  box-shadow: 0 0 0 4px rgba(64, 196, 255, 0.12), 0 12px 32px rgba(64, 196, 255, 0.12);
+}
+
+.round-badge,
+.score-badge {
+  font-size: clamp(0.8rem, 1.3vw, 1.05rem);
+  font-family: var(--mono);
+  color: var(--fg-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+
+.join-url {
+  max-width: 720px;
+  margin: 14px auto 0;
+  font-size: clamp(0.8rem, 1.25vw, 1rem);
+  line-height: 1.5;
+  color: var(--fg-dim);
+}
+
+.join-url strong {
+  display: inline-block;
+  margin: 6px 4px 0;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--bg-input);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.92em;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.join-note {
+  color: var(--fg-muted);
+}
+
+#statusBanner {
+  display: none;
+  max-width: 720px;
+  margin: 14px auto 0;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+}
+
+.host-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px 24px;
+  min-height: 0;
+}
+
+#players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.player-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px 12px 18px;
+  border-radius: 14px;
+  font-size: clamp(1rem, 1.8vw, 1.7rem);
+  font-weight: 700;
+  background: var(--bg-card);
+  border: 2px solid transparent;
+  box-shadow: var(--shadow);
+  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.player-chip .score {
+  font-size: 0.72em;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.player-chip.out {
+  opacity: 0.28;
+  text-decoration: line-through;
+  transform: scale(0.94);
+}
+
+.player-chip.away {
+  opacity: 0.5;
+  border-style: dashed;
+}
+
+.player-chip.out::after {
+  content: "☠";
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font-size: 0.85em;
+  text-decoration: none;
+}
+
+.kick-btn {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: #2a2a36;
+  color: #aaa;
+  box-shadow: none;
+}
+
+.kick-btn:hover:not(:disabled) {
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
+  filter: none;
+}
+
+.empty-hint {
+  color: var(--fg-dim);
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+}
+
+#countdownDisplay {
+  display: none;
+  font-size: clamp(6rem, 18vw, 12rem);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  text-shadow: 0 0 60px rgba(64, 196, 255, 0.35);
+}
+
+#winnerDisplay,
+#matchDisplay {
+  display: none;
+  text-align: center;
+}
+
+#winnerDisplay .label,
+#matchDisplay .label {
+  font-size: clamp(0.85rem, 1.6vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+#winnerDisplay .name,
+#matchDisplay .name {
+  font-size: clamp(2.4rem, 7vw, 5.5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
+}
+
+#matchDisplay .label {
+  color: var(--accent-2);
+}
+
+#musicPanel {
+  display: none;
+  width: min(60vw, 720px);
+  margin-top: 20px;
+}
+
+#musicPanel .bar-label {
+  margin-bottom: 8px;
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  color: var(--fg-muted);
+}
+
+#tempoBar {
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+}
+
+#tempoFill {
+  height: 100%;
+  width: 20%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #40c4ff, #ffd740, #ff5252);
+  box-shadow: 0 0 16px rgba(255, 215, 64, 0.35);
+  transition: width 0.4s ease;
+}
+
+#tempoLabel {
+  margin-top: 8px;
+  font-size: clamp(0.85rem, 1.25vw, 1.05rem);
+  font-family: var(--mono);
+  color: var(--fg-muted);
+}
+
+#visualizer {
+  display: none;
+  width: min(60vw, 720px);
+  height: 64px;
+  margin-top: 16px;
+}
+
+#visualizer canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: var(--bg-input);
+}
+
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 20px 28px;
+  background: linear-gradient(180deg, transparent, rgba(7, 7, 14, 0.92) 28%);
+}
+
+#controls button {
+  font-size: clamp(0.95rem, 1.4vw, 1.25rem);
+  padding: 14px 28px;
+}
+
+#newMatchBtn {
+  display: none;
+}
+
+select,
+.target-wrap {
+  font-size: clamp(0.9rem, 1.3vw, 1.15rem);
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--fg);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.target-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: default;
+}
+
+.target-wrap label {
+  color: var(--fg-muted);
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+.target-wrap input {
+  width: 3.4em;
+  font-size: 1em;
+  font-family: inherit;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--fg);
+  text-align: center;
+}
+
+select:disabled,
+.target-wrap input:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .home-link.host-home {
+    position: static;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+}

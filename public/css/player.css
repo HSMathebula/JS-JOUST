@@ -1,0 +1,232 @@
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  overscroll-behavior: none;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 90% 50% at 50% -20%, #1a2a3a 0%, transparent 55%),
+    var(--bg);
+}
+
+#app {
+  height: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+  padding-top: calc(24px + env(safe-area-inset-top));
+  text-align: center;
+  transition: background-color 0.15s ease;
+}
+
+.screen {
+  display: none;
+  height: 100%;
+  width: 100%;
+  max-width: 420px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.logo {
+  font-size: clamp(3.2rem, 15vw, 5.5rem);
+  margin-bottom: 6px;
+}
+
+.logo--sm {
+  font-size: clamp(2.1rem, 10vw, 3.2rem);
+  margin-bottom: 8px;
+  background: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  color: var(--fg);
+}
+
+.sub {
+  margin: 0 0 5vh;
+  font-size: clamp(1rem, 4.2vw, 1.2rem);
+  color: var(--fg-muted);
+}
+
+.sub--wait {
+  margin-top: 28px;
+  margin-bottom: 0;
+}
+
+.join-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: min(100%, 320px);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  gap: 6px;
+}
+
+.field__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+input[type="text"] {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1.15rem;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--fg);
+  text-align: center;
+}
+
+input#codeInput {
+  text-transform: uppercase;
+  font-family: var(--mono);
+  font-size: 1.35rem;
+  letter-spacing: 0.28em;
+  font-weight: 700;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(64, 196, 255, 0.18);
+}
+
+#joinBtn {
+  margin-top: 6px;
+  font-size: 1.15rem;
+  padding: 16px 28px;
+}
+
+button.secondary {
+  font-size: 1rem;
+  padding: 12px 24px;
+  margin-top: 16px;
+}
+
+button.tap-out {
+  display: none;
+  margin-top: 8vh;
+  width: min(100%, 320px);
+  background: var(--danger);
+  color: #fff;
+  font-size: 1.15rem;
+  padding: 16px 28px;
+}
+
+#statusScreen .status-word {
+  font-size: clamp(3.4rem, 16vw, 5.8rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.35);
+}
+
+#statusScreen .status-sub {
+  max-width: 90%;
+  margin-top: 12px;
+  font-size: clamp(1rem, 4.6vw, 1.25rem);
+  color: var(--fg-muted);
+}
+
+#playerNameTag {
+  margin-top: 20px;
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  font-weight: 700;
+}
+
+#roomCodeDisplay {
+  margin-top: 8px;
+  font-size: 1rem;
+  font-family: var(--mono);
+  letter-spacing: 0.16em;
+  color: var(--fg-dim);
+}
+
+#roundInfo {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  font-family: var(--mono);
+  color: var(--fg-dim);
+}
+
+#countdownScreen {
+  font-size: clamp(6rem, 38vw, 10rem);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  text-shadow: 0 0 50px rgba(64, 196, 255, 0.3);
+}
+
+.tempo-indicator {
+  position: fixed;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(18, 18, 28, 0.82);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-family: var(--mono);
+  color: var(--fg-muted);
+}
+
+.error-msg {
+  min-height: 1.4em;
+  max-width: 90%;
+  margin-top: 12px;
+  color: var(--danger);
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.hint-msg {
+  max-width: 90%;
+  margin-top: 8px;
+  color: var(--warn);
+  font-size: 0.85rem;
+  line-height: 1.35;
+  opacity: 0.9;
+}
+
+#reconnectBanner {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  padding: 10px 12px calc(10px + env(safe-area-inset-top));
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.home-link {
+  font-size: 0.9rem;
+}

@@ -553,11 +553,6 @@ io.on("connection", (socket) => {
               room.tempo = 0.5 + Math.random() * 1.5;
             } else {
               // accelerating
-              /**
-               * Tempo ramps 0.02/tick (1.5s) up to a 2.0x cap; sensitivity is
-               * derived linearly from tempo so faster music = larger motion
-               * threshold = more lenient detection.
-               */
               room.tempo = Math.min(room.tempo + 0.02, 2.0);
             }
             room.sensitivity = 0.4 + room.tempo * 0.8;

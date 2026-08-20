@@ -149,6 +149,12 @@ function requestMotionPermission(cb) {
   }
 }
 
+/**
+ * Confirms devicemotion events actually fire after permission is granted.
+ * Some environments (desktop browsers, some Android WebViews) grant the
+ * permission but never send events, so Tap-to-move must be enabled anyway.
+ * @param {function(boolean): void} cb - called with true if motion data arrived within 800ms
+ */
 function probeMotion(cb) {
   let settled = false;
   const finish = (ok) => {
@@ -496,6 +502,11 @@ function onMotion(e) {
   );
 
   const threshold = BASE_THRESHOLD * sensitivity;
+
+  /**
+   * Two-stage response: a "near miss" flash/vibrate at 65–100% of
+   * threshold, and elimination once magnitude exceeds it outright.
+   */
 
   if (mag > threshold * 0.65 && mag <= threshold) {
     app.style.backgroundColor = "#3a1a1a";

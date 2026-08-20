@@ -125,6 +125,12 @@ function initAudio() {
   analyser.connect(audioCtx.destination);
 }
 
+/**
+ * Starts a synthesized "beat": a triangle oscillator amplitude-modulated
+ * by a square-wave LFO whose rate reflects the current tempo, feeding an
+ * analyser for the visualizer. No-ops (and stops) for 'steady' mode.
+ * @param {'accelerating'|'random'|'steady'} tempoMode
+ */
 function startMusic(tempoMode) {
   if (tempoMode === "steady") {
     stopMusic();
